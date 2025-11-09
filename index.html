@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dodge Motors — Luxury Performance</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://www.carlogos.org/logo/Dodge-logo-2010-1920x1080.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Leaflet (Map) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Social Sidebar (left) -->
+  <aside id="socialSidebar" aria-label="social links">
+    <a class="facebook" href="https://facebook.com/dodge" target="_blank" rel="noreferrer">
+      <i class="fab fa-facebook-f"></i> Facebook
+    </a>
+    <a class="twitter" href="https://x.com/dodge" target="_blank" rel="noreferrer">
+      <i class="fab fa-x-twitter"></i> X / Twitter
+    </a>
+    <a class="instagram" href="https://instagram.com/dodgeofficial" target="_blank" rel="noreferrer">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+    <a class="youtube" href="https://youtube.com/@Dodge" target="_blank" rel="noreferrer">
+      <i class="fab fa-youtube"></i> YouTube
+    </a>
+  </aside>
+
+  <!-- Scroll to top (right gadget) -->
+  <button id="scrollTop" class="shadow" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="https://www.carlogos.org/car-logos/dodge-logo.png" alt="Dodge Logo" height="36" class="me-2"/>
+        <span class="fw-semibold">Dodge Motors</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navMenu" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#catalog">Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#map">Dealers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-dark rounded-pill px-3" href="#catalog">Build & Price</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <header id="banner" class="d-flex align-items-center text-center text-white">
+    <div class="container">
+      <h1 class="display-4 fw-semibold">Luxury Meets Performance</h1>
+      <p class="lead opacity-75">Discover the power and design DNA behind every Dodge.</p>
+      <a href="#catalog" class="btn btn-light btn-lg rounded-pill px-4">Explore Catalog</a>
+    </div>
+  </header>
+
+  <!-- Catalog -->
+  <section id="catalog" class="section-pad container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 gap-2">
+      <h2 class="m-0">Our Catalog</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+          <input id="searchInput" type="text" class="form-control" placeholder="Search by model, engine, year...">
+        </div>
+        <select id="sortSelect" class="form-select">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="hp-desc">Horsepower: High to Low</option>
+          <option value="year-desc">Year: Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters mb-3">
+      <button class="btn btn-outline-dark filter-btn active" data-filter="all">All</button>
+      <button class="btn btn-outline-dark filter-btn" data-filter="2doors">2 Doors</button>
+      <button class="btn btn-outline-dark filter-btn" data-filter="sport">Sport</button>
+      <button class="btn btn-outline-dark filter-btn" data-filter="truck">Truck</button>
+      <button class="btn btn-outline-dark filter-btn" data-filter="suv">SUV</button>
+      <button class="btn btn-outline-dark filter-btn" data-filter="sedan">Sedan</button>
+    </div>
+
+    <div id="catalogGrid" class="row g-4">
+      <!-- 1 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sport 2doors" data-price="96600" data-hp="1025" data-year="2023">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="1.png" class="card-img-top" alt="Dodge Challenger SRT Demon 170">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Challenger SRT Demon 170</h5>
+            <p class="text-muted small mb-2">Engine: Supercharged 6.2L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $96,600</li>
+              <li><strong>HP:</strong> 1,025</li>
+              <li><strong>Year:</strong> 2023</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-dark me-1">Sport</span>
+            <span class="badge text-bg-secondary">2 Doors</span>
+          </div>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sport 2doors" data-price="45000" data-hp="485" data-year="2022">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="2.jpg" class="card-img-top" alt="Dodge Challenger R/T Scat Pack">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Challenger R/T Scat Pack</h5>
+            <p class="text-muted small mb-2">Engine: 6.4L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $45,000</li>
+              <li><strong>HP:</strong> 485</li>
+              <li><strong>Year:</strong> 2022</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-dark me-1">Sport</span>
+            <span class="badge text-bg-secondary">2 Doors</span>
+          </div>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sport sedan" data-price="78000" data-hp="717" data-year="2023">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="3.jpg" class="card-img-top" alt="Dodge Charger SRT Hellcat Widebody">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Charger SRT Hellcat Widebody</h5>
+            <p class="text-muted small mb-2">Engine: Supercharged 6.2L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $78,000</li>
+              <li><strong>HP:</strong> 717</li>
+              <li><strong>Year:</strong> 2023</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-dark me-1">Sport</span>
+            <span class="badge text-bg-secondary">Sedan</span>
+          </div>
+        </div>
+      </div>
+      <!-- 4 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sedan sport" data-price="39500" data-hp="370" data-year="2021">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="4.jpg" class="card-img-top" alt="Dodge Charger R/T">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Charger R/T</h5>
+            <p class="text-muted small mb-2">Engine: 5.7L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $39,500</li>
+              <li><strong>HP:</strong> 370</li>
+              <li><strong>Year:</strong> 2021</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-secondary me-1">Sedan</span>
+            <span class="badge text-bg-dark">Sport</span>
+          </div>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="suv sport" data-price="69450" data-hp="475" data-year="2023">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="5.jpg" class="card-img-top" alt="Dodge Durango SRT 392">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Durango SRT 392</h5>
+            <p class="text-muted small mb-2">Engine: 6.4L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $69,450</li>
+              <li><strong>HP:</strong> 475</li>
+              <li><strong>Year:</strong> 2023</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-secondary me-1">SUV</span>
+            <span class="badge text-bg-dark">Sport</span>
+          </div>
+        </div>
+      </div>
+      <!-- 6 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="suv" data-price="48800" data-hp="295" data-year="2022">
+        <div class="card h-100 card-elev">
+           <img loading="lazy" src="6.png" class="card-img-top" alt="Dodge Durango SRT 392">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Durango Citadel</h5>
+            <p class="text-muted small mb-2">Engine: 3.6L V6</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $48,800</li>
+              <li><strong>HP:</strong> 295</li>
+              <li><strong>Year:</strong> 2022</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-secondary">SUV</span>
+          </div>
+        </div>
+      </div>
+      <!-- 7 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="suv" data-price="26000" data-hp="283" data-year="2020">
+        <div class="card h-100 card-elev">
+           <img loading="lazy" src="7.jpg" class="card-img-top" alt="Dodge Durango SRT 392">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Journey Crossroad</h5>
+            <p class="text-muted small mb-2">Engine: 3.6L V6</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $26,000</li>
+              <li><strong>HP:</strong> 283</li>
+              <li><strong>Year:</strong> 2020</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-secondary">SUV</span>
+          </div>
+        </div>
+      </div>
+      <!-- 8 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sedan" data-price="18500" data-hp="184" data-year="2016">
+        <div class="card h-100 card-elev">
+           <img loading="lazy" src="8.jpg" class="card-img-top" alt="Dodge Durango SRT 392">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Dart GT</h5>
+            <p class="text-muted small mb-2">Engine: 2.4L I4</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $18,500</li>
+              <li><strong>HP:</strong> 184</li>
+              <li><strong>Year:</strong> 2016</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-secondary">Sedan</span>
+          </div>
+        </div>
+      </div>
+      <!-- 9 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sport 2doors" data-price="88000" data-hp="645" data-year="2017">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="9.jpg" class="card-img-top" alt="Dodge Viper SRT">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Viper SRT</h5>
+            <p class="text-muted small mb-2">Engine: 8.4L V10</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $88,000</li>
+              <li><strong>HP:</strong> 645</li>
+              <li><strong>Year:</strong> 2017</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-dark me-1">Sport</span>
+            <span class="badge text-bg-secondary">2 Doors</span>
+          </div>
+        </div>
+      </div>
+      <!-- 10 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="sedan" data-price="6500" data-hp="132" data-year="2005">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="10.jpg" class="card-img-top" alt="Dodge Neon SXT">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Neon SXT</h5>
+            <p class="text-muted small mb-2">Engine: 2.0L I4</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $6,500</li>
+              <li><strong>HP:</strong> 132</li>
+              <li><strong>Year:</strong> 2005</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-secondary">Sedan</span>
+          </div>
+        </div>
+      </div>
+      <!-- 11 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="truck" data-price="21500" data-hp="390" data-year="2010">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="11.jpg" class="card-img-top" alt="Dodge Ram 1500 (2010)">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Ram 1500 (Dodge)</h5>
+            <p class="text-muted small mb-2">Engine: 5.7L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $21,500</li>
+              <li><strong>HP:</strong> 390</li>
+              <li><strong>Year:</strong> 2010</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-primary">Truck</span>
+          </div>
+        </div>
+      </div>
+      <!-- 12 -->
+      <div class="col-md-6 col-lg-4 car-card" data-category="truck" data-price="17500" data-hp="302" data-year="2011">
+        <div class="card h-100 card-elev">
+          <img loading="lazy" src="12.png" class="card-img-top" alt="Dodge Dakota Crew Cab">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Dakota Crew Cab</h5>
+            <p class="text-muted small mb-2">Engine: 4.7L V8</p>
+            <ul class="list-unstyled small">
+              <li><strong>Price:</strong> $17,500</li>
+              <li><strong>HP:</strong> 302</li>
+              <li><strong>Year:</strong> 2011</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <span class="badge text-bg-primary">Truck</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section id="map" class="section-pad bg-light">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="m-0">Worldwide Dealers</h2>
+        <div class="text-muted small">Interactive map — sample global locations</div>
+      </div>
+      <div id="dealersMap" class="rounded-4 shadow-sm" style="height: 480px;"></div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video" class="section-pad">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h2 class="mb-3">Experience Dodge</h2>
+          <p class="text-muted">From the unmistakable exhaust note to track-bred dynamics — watch how Dodge blends craftsmanship with raw power.</p>
+          <ul class="list-unstyled">
+            <li><i class="fa-solid fa-check me-2"></i>Bold design language</li>
+            <li><i class="fa-solid fa-check me-2"></i>Race-proven engineering</li>
+            <li><i class="fa-solid fa-check me-2"></i>Premium materials</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
+            <video src="video.mp4" autoplay loop controls></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section-pad bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">What Our Clients Say</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testimonial card-elev">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/80?img=12" class="rounded-circle me-3" alt="Client photo" width="48" height="48">
+              <div>
+                <h6 class="mb-0">Alex R.</h6>
+                <small class="text-muted">Challenger Owner</small>
+              </div>
+            </div>
+            <p class="mb-0">“The Demon 170 is unlike anything I’ve driven. Brutal power with a surprisingly refined cabin.”</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial card-elev">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/80?img=32" class="rounded-circle me-3" alt="Client photo" width="48" height="48">
+              <div>
+                <h6 class="mb-0">María G.</h6>
+                <small class="text-muted">Durango Driver</small>
+              </div>
+            </div>
+            <p class="mb-0">“Family-friendly meets performance. Road trips feel first class.”</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial card-elev">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/80?img=45" class="rounded-circle me-3" alt="Client photo" width="48" height="48">
+              <div>
+                <h6 class="mb-0">Kenji S.</h6>
+                <small class="text-muted">Viper Enthusiast</small>
+              </div>
+            </div>
+            <p class="mb-0">“Steering feel and soundtrack are addictive. It’s a poster car come to life.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2>Contact Us</h2>
+          <p class="text-muted">Questions, quotes or booking a test drive — we’re here to help.</p>
+          <form id="contactForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea name="message" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-dark rounded-pill px-4" type="submit">
+                <i class="fa-regular fa-paper-plane me-2"></i>Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-5 ms-auto">
+          <div class="bg-white rounded-4 p-4 shadow-sm">
+            <h5 class="mb-3">Join our newsletter</h5>
+            <form id="newsletterForm" class="d-flex gap-2">
+              <input type="email" class="form-control" name="email" placeholder="Your email address" required />
+              <button class="btn btn-outline-dark" type="submit">Subscribe</button>
+            </form>
+            <hr>
+            <ul class="list-unstyled small m-0">
+              <li><i class="fa-solid fa-location-dot me-2"></i>1 American Rd, Detroit, MI</li>
+              <li><i class="fa-solid fa-phone me-2"></i>+1 (313) 000-0000</li>
+              <li><i class="fa-regular fa-envelope me-2"></i>hello@dodgemotors.example</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-bg-dark pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="https://www.carlogos.org/car-logos/dodge-logo.png" alt="Dodge logo" height="28" class="me-2"/>
+            <h5 class="m-0">Dodge Motors</h5>
+          </div>
+          <p class="text-white-50">Powerfully crafted vehicles with a legacy of performance and design.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-uppercase">Explore</h6>
+          <ul class="list-unstyled">
+            <li><a href="#catalog" class="footer-link">Catalog</a></li>
+            <li><a href="#video" class="footer-link">Video</a></li>
+            <li><a href="#map" class="footer-link">Dealers</a></li>
+            <li><a href="#testimonials" class="footer-link">Testimonials</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6 class="text-uppercase">Support</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="footer-link">Warranty</a></li>
+            <li><a href="#" class="footer-link">Financing</a></li>
+            <li><a href="#" class="footer-link">Build & Price</a></li>
+            <li><a href="#" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-uppercase">Legal</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+            <li><a href="#" class="footer-link">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
+        <span>© 2025 Dodge Motors. All rights reserved.</span>
+        <div class="d-flex gap-3">
+          <a href="https://facebook.com/dodge" class="footer-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/dodge" class="footer-link"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://instagram.com/dodgeofficial" class="footer-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@Dodge" class="footer-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Modals (popups) -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Success</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">Your message was sent. We’ll get back to you soon.</div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Something went wrong</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">Please try again later.</div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
+
+
